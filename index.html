@@ -569,9 +569,60 @@
       } catch (e) {}
 
       var submitBtn = document.getElementById("submitBtn");
-      var ENDPOINT = "https://formsubmit.co/ajax/hwoo110@naver.com";
+      var WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
+      var WEB3FORMS_KEY = "d7db2bf3-484c-4520-9e97-ebede1a8ce27";
+      var FORMSUBMIT_ENDPOINT = "https://formsubmit.co/ajax/hwoo110@naver.com";
       var DEFAULT_BTN_TEXT = "1次エントリーを送信する";
       var sending = false;
+
+      function postJson(url, body, timeoutMs) {
+        var controller = window.AbortController ? new AbortController() : null;
+        var timer = null;
+        var opts = {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify(body)
+        };
+        if (controller) {
+          opts.signal = controller.signal;
+          timer = setTimeout(function () {
+            controller.abort();
+          }, timeoutMs);
+        }
+        return fetch(url, opts).then(
+          function (res) {
+            return res.text().then(function (text) {
+              if (timer) {
+                clearTimeout(timer);
+              }
+              var data = null;
+              try {
+                data = JSON.parse(text);
+              } catch (err) {}
+              return { ok: res.ok, status: res.status, data: data };
+            });
+          },
+          function (err) {
+            if (timer) {
+              clearTimeout(timer);
+            }
+            throw err;
+          }
+        );
+      }
+
+      function isSuccess(data) {
+        if (!data) {
+          return false;
+        }
+        if (data.success === true || data.success === "true") {
+          return true;
+        }
+        return false;
+      }
 
       function two(n) {
         return (n < 10 ? "0" : "") + n;
@@ -641,39 +692,46 @@
         var code = "#HYMY-" + String(Math.floor(100 + Math.random() * 900));
         var submittedAt = nowInJapan();
 
-        var payload = {
+        var subject = "[HYMY Korea Tour] 1次エントリー: " + nameVal;
+
+        var w3fBody = {
+          access_key: WEB3FORMS_KEY,
+          subject: subject,
+          from_name: "HYMY Korea Tour",
           name: nameVal,
           instagram: snsVal,
           entry_code: code,
           submitted_at: submittedAt,
-          _subject: "[HYMY Korea Tour] 1次エントリー: " + nameVal,
+          botcheck: false
+        };
+
+        var fsBody = {
+          name: nameVal,
+          instagram: snsVal,
+          entry_code: code,
+          submitted_at: submittedAt,
+          _subject: subject,
           _template: "table",
           _captcha: "false"
         };
 
         setSending(true);
 
-        fetch(ENDPOINT, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "Accept": "application/json"
-          },
-          body: JSON.stringify(payload)
-        })
+        postJson(WEB3FORMS_ENDPOINT, w3fBody, 12000)
           .then(function (res) {
-            return res.text().then(function (body) {
-              if (!res.ok) {
-                throw new Error("HTTP " + res.status);
+            if (res.ok && isSuccess(res.data)) {
+              return true;
+            }
+            return postJson(FORMSUBMIT_ENDPOINT, fsBody, 20000).then(function (res2) {
+              var explicitFailure =
+                res2.data &&
+                (res2.data.success === false ||
+                  res2.data.success === "false" ||
+                  res2.data.error);
+              if (res2.ok && !explicitFailure) {
+                return true;
               }
-              var data = null;
-              try {
-                data = JSON.parse(body);
-              } catch (err) {}
-              if (data && (data.success === false || data.success === "false" || data.error)) {
-                throw new Error("rejected");
-              }
-              return data || {};
+              throw new Error("both-failed");
             });
           })
           .then(function () {
