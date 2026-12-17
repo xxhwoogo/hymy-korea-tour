@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>HYMY Korea Tour 1次エントリー</title>
+  <style>
+    :root {
+      --bg: #f4f1ea;
+      --surface: #fffdf9;
+      --surface-muted: #f7f4ed;
+      --ink: #171717;
+      --ink-muted: #66615a;
+      --line: #e2dcd0;
+      --accent: #1d3557;
+      --accent-ink: #ffffff;
+      --highlight: #d95d39;
+      --highlight-soft: rgba(217, 93, 57, 0.11);
+      --ok: #1f7a4c;
+      --ok-soft: rgba(31, 122, 76, 0.12);
+      --err: #c43c2b;
+      --shadow: 0 18px 40px rgba(23, 23, 23, 0.08);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #121211;
+        --surface: #1b1b19;
+        --surface-muted: #242421;
+        --ink: #f3f0e8;
+        --ink-muted: #a39e93;
+        --line: #32312c;
+        --accent: #e6dfd1;
+        --accent-ink: #141413;
+        --highlight: #f07654;
+        --highlight-soft: rgba(240, 118, 84, 0.16);
+        --ok: #55c488;
+        --ok-soft: rgba(85, 196, 136, 0.16);
+        --err: #ff7a6b;
+        --shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+      padding: 20px 16px calc(32px + env(safe-area-inset-bottom));
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 520px;
+    }
+
+    .ticket {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .hero {
+      padding: 26px 24px 22px;
+      background-image:
+        linear-gradient(180deg, rgba(16, 36, 62, 0.36) 0%, rgba(16, 36, 62, 0.55) 100%),
+        url("sky-bg.png");
+      background-size: cover;
+      background-position: center;
+      color: #ffffff;
+      position: relative;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.28);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .hero {
+        background-image:
+          linear-gradient(180deg, rgba(12, 22, 38, 0.48) 0%, rgba(12, 22, 38, 0.68) 100%),
+          url("sky-bg.png");
+        color: #ffffff;
+      }
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #ff8a65;
+    }
+
+    .flight-code {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      opacity: 0.8;
+    }
+
+    .brand {
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      margin: 0 0 6px;
+      line-height: 1.1;
+    }
+
+    .subtitle {
+      margin: 0 0 18px;
+      font-size: 14.5px;
+      font-weight: 500;
+      opacity: 0.92;
+    }
+
+    .schedule-box {
+      padding: 15px 16px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .schedule-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      opacity: 0.78;
+      text-transform: uppercase;
+    }
+
+    .schedule-date {
+      font-size: 17.5px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .schedule-sub {
+      font-size: 12.5px;
+      opacity: 0.88;
+    }
+
+    .perforation {
+      position: relative;
+      height: 22px;
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      padding: 0 18px;
+    }
+
+    .perforation::before,
+    .perforation::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--bg);
+      transform: translateY(-50%);
+      border: 1px solid var(--line);
+    }
+
+    .perforation::before {
+      left: -11px;
+    }
+
+    .perforation::after {
+      right: -11px;
+    }
+
+    .perf-line {
+      width: 100%;
+      border-top: 2px dashed var(--line);
+    }
+
+    .body {
+      padding: 14px 24px 26px;
+    }
+
+    .intro {
+      margin: 0 0 22px;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--ink-muted);
+    }
+
+    .field {
+      margin-bottom: 20px;
+    }
+
+    .label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .label {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .req {
+      color: var(--highlight);
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .input {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--line);
+      background: var(--surface-muted);
+      color: var(--ink);
+      font-size: 15px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .input:focus {
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+
+    .hint {
+      margin: 6px 0 0;
+      font-size: 12px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    .sns-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .sns-tab {
+      flex: 1;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1.5px solid var(--line);
+      background: var(--surface-muted);
+      color: var(--ink-muted);
+      font-size: 13px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .sns-tab.active {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .error-msg {
+      display: none;
+      margin: 0 0 14px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(196, 60, 43, 0.12);
+      color: var(--err);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .error-msg.show {
+      display: block;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 15px 18px;
+      border: none;
+      border-radius: 14px;
+      background: var(--highlight);
+      color: #ffffff;
+      font-size: 15.5px;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      transition: opacity 0.15s ease, transform 0.12s ease;
+    }
+
+    .submit-btn:active {
+      transform: scale(0.99);
+      opacity: 0.92;
+    }
+
+    .result-box {
+      display: none;
+    }
+
+    .result-box.show {
+      display: block;
+      animation: popIn 0.25s ease-out;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .stamp-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .ok-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--ok-soft);
+      color: var(--ok);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .entry-no {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .summary-card {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--surface-muted);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 13.5px;
+    }
+
+    .summary-row:last-child {
+      border-bottom: none;
+    }
+
+    .summary-key {
+      color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+
+    .summary-val {
+      font-weight: 700;
+      text-align: right;
+      word-break: break-all;
+    }
+
+    .secondary-btn {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1.5px solid var(--line);
+      background: transparent;
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .footer-note {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="ticket">
+      <header class="hero">
+        <div class="hero-top">
+          <span class="badge"><span class="badge-dot"></span> 1ST ENTRY</span>
+          <span class="flight-code">HYMY · KR-2027</span>
+        </div>
+        <h1 class="brand">HYMY KOREA TOUR</h1>
+        <p class="subtitle">韓国ファンミーティング＆ツアー 1次お申し込み</p>
+        <div class="schedule-box">
+          <span class="schedule-label">TOUR SCHEDULE</span>
+          <span class="schedule-date">2027年2月13日（土）〜 14日（日）</span>
+          <span class="schedule-sub">1泊2日 · 韓国ファンミーティングツアー</span>
+        </div>
+      </header>
+
+      <div class="perforation" aria-hidden="true">
+        <div class="perf-line"></div>
+      </div>
+
+      <div class="body">
+        <div id="formView">
+          <p class="intro">
+            参加人数を確認するための1次エントリーです。<br />
+            お申し込み人数を確認したうえで、DMにて改めて個別にご案内いたします。
+          </p>
+
+          <form id="entryForm" novalidate>
+            <div class="field">
+              <div class="label-row">
+                <label class="label" for="fullName">お名前（本名）</label>
+                <span class="req">必須</span>
+              </div>
+              <input
+                id="fullName"
+                class="input"
+                type="text"
+                placeholder="例）佐藤 花子 / HANAKO SATO"
+                autocomplete="name"
+              />
+              <p class="hint">※ ご本人確認のため、正確なお名前をご記入ください。</p>
+            </div>
+
+            <div class="field">
+              <div class="label-row">
+                <label class="label" for="snsId">InstagramアカウントID</label>
+                <span class="req">必須</span>
+              </div>
+              <input
+                id="snsId"
+                class="input"
+                type="text"
+                placeholder="例）@your_instagram_id"
+                autocomplete="off"
+                autocapitalize="none"
+              />
+              <p class="hint">※ DMでご連絡できるよう、受信可能なInstagram IDをご入力ください。</p>
+            </div>
+
+            <p id="errorMsg" class="error-msg" role="alert"></p>
+
+            <button type="submit" id="submitBtn" class="submit-btn">1次エントリーを送信する</button>
+            <p class="hint" style="margin-top: 10px; text-align: center;">送信内容はHYMY運営にのみ送信されます。</p>
+          </form>
+        </div>
+
+        <div id="resultView" class="result-box">
+          <div class="stamp-row">
+            <span class="ok-pill">✓ 1次エントリー受付完了</span>
+            <span class="entry-no" id="entryCode">#HYMY-001</span>
+          </div>
+
+          <p class="intro" style="margin-bottom: 14px;">
+            お申し込みありがとうございます。以下の内容で1次エントリーを受け付けました。
+          </p>
+
+          <div class="summary-card">
+            <div class="summary-row">
+              <span class="summary-key">開催日程</span>
+              <span class="summary-val">2027年2月13日（土）〜14日（日）</span>
+            </div>
+            <div class="summary-row">
+              <span class="summary-key">お名前（本名）</span>
+              <span class="summary-val" id="resName">-</span>
+            </div>
+            <div class="summary-row">
+              <span class="summary-key">Instagram</span>
+              <span class="summary-val" id="resSns">-</span>
+            </div>
+          </div>
+
+          <button type="button" id="resetBtn" class="secondary-btn">内容を入力し直す</button>
+        </div>
+
+        <p class="footer-note">
+          HYMY Official Korea Tour · 1st Entry Form
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var form = document.getElementById("entryForm");
+      var fullNameInput = document.getElementById("fullName");
+      var snsIdInput = document.getElementById("snsId");
+      var errorMsg = document.getElementById("errorMsg");
+      var formView = document.getElementById("formView");
+      var resultView = document.getElementById("resultView");
+      var resName = document.getElementById("resName");
+      var resSns = document.getElementById("resSns");
+      var entryCode = document.getElementById("entryCode");
+      var resetBtn = document.getElementById("resetBtn");
+
+      function showError(text) {
+        errorMsg.textContent = text;
+        errorMsg.classList.add("show");
+      }
+
+      function clearError() {
+        errorMsg.textContent = "";
+        errorMsg.classList.remove("show");
+      }
+
+      function renderSummary(data) {
+        resName.textContent = data.name;
+        resSns.textContent = data.snsId;
+        entryCode.textContent = data.code;
+        formView.style.display = "none";
+        resultView.classList.add("show");
+      }
+
+      try {
+        var saved = localStorage.getItem("hymy_last_entry");
+        if (saved) {
+          var parsed = JSON.parse(saved);
+          if (parsed && parsed.name && parsed.snsId) {
+            renderSummary(parsed);
+          }
+        }
+      } catch (e) {}
+
+      var submitBtn = document.getElementById("submitBtn");
+      var ENDPOINT = "https://formsubmit.co/ajax/hwoo110@naver.com";
+      var DEFAULT_BTN_TEXT = "1次エントリーを送信する";
+      var sending = false;
+
+      function two(n) {
+        return (n < 10 ? "0" : "") + n;
+      }
+
+      function nowInJapan() {
+        var t = new Date();
+        try {
+          var parts = new Intl.DateTimeFormat("ja-JP", {
+            timeZone: "Asia/Tokyo",
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit",
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit",
+            hour12: false
+          }).formatToParts(t);
+          var o = {};
+          parts.forEach(function (p) {
+            o[p.type] = p.value;
+          });
+          return (
+            o.year + "-" + o.month + "-" + o.day + " " +
+            o.hour + ":" + o.minute + ":" + o.second + " (JST)"
+          );
+        } catch (err) {
+          var jst = new Date(t.getTime() + (9 * 60 + t.getTimezoneOffset()) * 60000);
+          return (
+            jst.getFullYear() + "-" + two(jst.getMonth() + 1) + "-" + two(jst.getDate()) + " " +
+            two(jst.getHours()) + ":" + two(jst.getMinutes()) + ":" + two(jst.getSeconds()) + " (JST)"
+          );
+        }
+      }
+
+      function setSending(on) {
+        sending = on;
+        submitBtn.disabled = on;
+        submitBtn.textContent = on ? "送信中..." : DEFAULT_BTN_TEXT;
+        submitBtn.style.opacity = on ? "0.7" : "";
+        submitBtn.style.cursor = on ? "wait" : "";
+      }
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        clearError();
+        if (sending) {
+          return;
+        }
+
+        var nameVal = fullNameInput.value.trim();
+        if (!nameVal) {
+          showError("お名前（本名）をご入力ください。");
+          fullNameInput.focus();
+          return;
+        }
+        var snsVal = snsIdInput.value.trim();
+        if (!snsVal) {
+          showError("InstagramアカウントIDをご入力ください。");
+          snsIdInput.focus();
+          return;
+        }
+        if (snsVal.charAt(0) !== "@") {
+          snsVal = "@" + snsVal;
+        }
+
+        var code = "#HYMY-" + String(Math.floor(100 + Math.random() * 900));
+        var submittedAt = nowInJapan();
+
+        var payload = {
+          name: nameVal,
+          instagram: snsVal,
+          entry_code: code,
+          submitted_at: submittedAt,
+          _subject: "[HYMY Korea Tour] 1次エントリー: " + nameVal,
+          _template: "table",
+          _captcha: "false"
+        };
+
+        setSending(true);
+
+        fetch(ENDPOINT, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify(payload)
+        })
+          .then(function (res) {
+            return res.text().then(function (body) {
+              if (!res.ok) {
+                throw new Error("HTTP " + res.status);
+              }
+              var data = null;
+              try {
+                data = JSON.parse(body);
+              } catch (err) {}
+              if (data && (data.success === false || data.success === "false" || data.error)) {
+                throw new Error("rejected");
+              }
+              return data || {};
+            });
+          })
+          .then(function () {
+            var saved = {
+              name: nameVal,
+              snsId: snsVal,
+              code: code,
+              submittedAt: submittedAt
+            };
+            try {
+              localStorage.setItem("hymy_last_entry", JSON.stringify(saved));
+            } catch (err) {}
+            renderSummary(saved);
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          })
+          .catch(function () {
+            showError("送信に失敗しました。しばらく経ってからもう一度お試しください。");
+          })
+          .then(function () {
+            setSending(false);
+          });
+      });
+
+      resetBtn.addEventListener("click", function () {
+        try {
+          localStorage.removeItem("hymy_last_entry");
+        } catch (err) {}
+        resultView.classList.remove("show");
+        formView.style.display = "block";
+      });
+    })();
+  </script>
+</body>
+</html>
